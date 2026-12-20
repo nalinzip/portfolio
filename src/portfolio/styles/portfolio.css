@@ -303,6 +303,64 @@
   border-radius: 50%;
 }
 
+.hero-flight {
+  position: relative;
+  width: 216px;
+  max-width: 100%;
+  margin: 0 auto;
+  color: #555;
+}
+
+.hero-flight > svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+}
+
+.hero-flight > svg > path {
+  fill: none;
+  stroke: #888;
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+}
+
+.hero-flight-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-flight-plane {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  left: calc(50% - 13px);
+  top: 0;
+  background: #fff;
+  color: #222;
+}
+
+@supports (offset-path: path('M0 0 L1 1')) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-flight-plane {
+      left: 0;
+      offset-path: path('M18 43 Q108 -22 198 43');
+      animation: hero-flight-travel 12s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes hero-flight-travel {
+  0%, 100% { offset-distance: 0%; offset-rotate: auto 45deg; }
+  49% { offset-distance: 100%; offset-rotate: auto 45deg; }
+  50% { offset-distance: 100%; offset-rotate: auto 225deg; }
+  99% { offset-distance: 0%; offset-rotate: auto 225deg; }
+}
+
 @supports (animation-timeline: view()) and (animation-range: exit 0% exit 70%) {
   @media (prefers-reduced-motion: no-preference) {
     .hero {
@@ -1533,6 +1591,122 @@
 }
 
 /* Contact */
+.contact-page {
+  width: min(100%, 800px);
+  margin: 0 auto;
+  padding: 145px 24px 96px;
+}
+
+.contact-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: clamp(20px, 7%, 52px);
+  background: #fff;
+  color: #222;
+}
+
+.contact-card-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(80px, 148px);
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.contact-card-header h1 {
+  font-size: 42px;
+  line-height: 1.08;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-card-header p {
+  margin-top: 8px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.contact-card-header img {
+  display: block;
+  width: 100%;
+}
+
+.contact-card-email,
+.contact-card-socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.contact-card-email {
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+}
+
+.contact-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-card svg {
+  flex-shrink: 0;
+}
+
+.contact-card button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.contact-card button:hover {
+  border-color: #555;
+}
+
+.contact-card-status {
+  min-height: 2.5em;
+  font-size: 13px;
+  color: #555;
+}
+
+.contact-card-socials {
+  flex-wrap: wrap;
+  border-top: 1px solid #ddd;
+  padding-top: 16px;
+}
+
+@media (max-width: 520px) {
+  .contact-card-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .contact-card-header h1 {
+    font-size: 32px;
+  }
+
+  .contact-card-header img {
+    width: 96px;
+  }
+}
+
 .contact-section {
   padding: 120px 48px;
   background: #1a1a1a;

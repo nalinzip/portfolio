@@ -1,6 +1,6 @@
 export const personalInfo = {
   name: "Nunnalin Heimvichit",
-  title: "Software Development & AI/ML",
+  title: "Software Development & AI/ML & KR-TH Translator",
   email: "nunnalin.h@gmail.com",
   github: "github.com/nalinzip",
   linkedin: "linkedin.com/in/nunnalin-heimvichit",
@@ -304,17 +304,25 @@ export const projects = [
   {
     id: "website-fingerprinting",
     title: "ML-Based Website Fingerprinting",
-    description: "Evaluated how well traffic classifiers generalize to unseen URLs in a machine learning coursework project.",
+    description: "A machine learning coursework study on how dataset artifacts and evaluation design affect website traffic classification results.",
     tech: ["Python", "LightGBM"],
     year: "2026",
     role: "ML Model Development & Performance Optimization",
+    links: [
+      { name: "GitHub Repository", url: "https://github.com/leesol4/ML-team05-project" }
+    ],
     details: {
-      overview: "Evaluated how well traffic classifiers generalize to unseen URLs in a machine learning coursework project.",
+      overview: "In this 2026 machine learning coursework project, our team evaluated how reliably website traffic could be classified on a controlled Tor benchmark, especially when test URLs had not been seen during training. I contributed to model development, performance optimization, error analysis, and evaluation. The main dataset contained 29,000 traces: 19,000 monitored traces from 95 websites and 10,000 unmonitored traces. S0 measured repeat visits to URLs seen in training; S1 measured visits to unseen URLs. Closed95 covered the monitored sites only, while Open96 added an unmonitored class.",
+      featuresHeading: "Benchmark Results",
       features: [
-        "Analyzed 29,000 network traffic traces and investigated data collection artifacts.",
-        "Evaluated a LightGBM ensemble using URL-group cross-validation and independent test sets.",
-        "Improved unseen-URL classification accuracy from 59.05% to 68.63%."
-      ]
+        "Main project, unseen URLs (S1 Closed95): accuracy rose from 68.63% to 70.11% (+1.48 percentage points), and macro-F1 rose from 65.76% to 67.45% (+1.69 points), compared with the previous main-project model.",
+        "Main project, revisited URLs (S0 Closed95): accuracy rose from 94.70% to 94.74% (+0.04 points) against the same comparison model.",
+        "Main project, open world (S1 Open96): the site-level true positive rate rose from 57.13% to 57.74% (+0.61 points). The final model reported a 2.60% false positive rate.",
+        "Extra credit, separate privacy-defense benchmark: compared with its own baseline, closed-set accuracy rose from 13.35% to 21.92%, open-world site identification from 4.35% to 12.16%, and binary monitored-traffic F1 from 57.63% to 66.91%.",
+        "The team reported that retraining reproduced the published metrics within 0.14 percentage points for the main project and 0.84 points for the extra-credit benchmark."
+      ],
+      challenges: "The final closed-set accuracy was 94.74% on revisited URLs but only 70.11% on unseen URLs, a gap of 24.63 percentage points. I analyzed errors and checked whether collection artifacts such as overall traffic volume could influence the results. In the open-world setting, accuracy alone would hide the distinction between correctly identifying monitored traffic and falsely labeling unmonitored traffic.",
+      learnings: "The results are specific to the course datasets, monitored site list, and test splits. They do not establish performance on live Tor traffic or on other datasets. The extra-credit results use a different benchmark and baseline, so they should not be compared directly with the main-project scores. The retraining checks measure consistency on these benchmarks, not generalization beyond them."
     }
   },
   {

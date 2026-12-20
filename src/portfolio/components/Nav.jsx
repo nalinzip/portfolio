@@ -13,12 +13,11 @@ const NAV_ITEMS = [
     ]
   },
   { label: 'activities', type: 'page', to: '/activities' },
-  { label: 'contact', type: 'anchor', id: 'contact' },
+  { label: 'contact', type: 'page', to: '/contact' },
 ];
 
 const Nav = ({ name, menuOpen, setMenuOpen }) => {
   const location = useLocation();
-  const isHome = location.pathname === '/';
 
   const isActiveItem = (item) => {
     if (item.type === 'page') {
@@ -32,14 +31,6 @@ const Nav = ({ name, menuOpen, setMenuOpen }) => {
     }
 
     return false;
-  };
-
-  const handleAnchorClick = (e, id) => {
-    setMenuOpen(false);
-    if (isHome) {
-      e.preventDefault();
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   const renderLink = (item) => {
@@ -63,24 +54,13 @@ const Nav = ({ name, menuOpen, setMenuOpen }) => {
       );
     }
 
-    if (item.type === 'page') {
-      return (
-        <Link
-          key={item.label}
-          to={item.to}
-          className={`nav-link ${isActiveItem(item) ? 'active' : ''}`}
-          onClick={() => setMenuOpen(false)}
-        >
-          {item.label}
-        </Link>
-      );
-    }
     return (
       <Link
         key={item.label}
-        to={isHome ? `#${item.id}` : `/#${item.id}`}
-        className="nav-link"
-        onClick={(e) => handleAnchorClick(e, item.id)}
+        to={item.to}
+        className={`nav-link ${isActiveItem(item) ? 'active' : ''}`}
+        aria-current={location.pathname === item.to ? 'page' : undefined}
+        onClick={() => setMenuOpen(false)}
       >
         {item.label}
       </Link>

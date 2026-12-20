@@ -5,6 +5,7 @@ import { personalInfo, languageTests, skills, awards } from './data/content';
 import ProjectsPage from './pages/ProjectsPage';
 import ActivitiesPage from './pages/ActivitiesPage';
 import ExperiencePage from './pages/ExperiencePage';
+import ContactPage from './pages/ContactPage';
 import './styles/portfolio.css';
 
 const ScrollToTop = () => {
@@ -48,6 +49,7 @@ const PortfolioContent = () => {
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/experience" element={<ExperiencePage />} />
         <Route path="/activities" element={<ActivitiesPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/project/:id" element={<ProjectDetail />} />
         <Route path="/activity/:id" element={<ActivityDetail />} />
       </Routes>

@@ -87,7 +87,7 @@ const ProjectDetail = () => {
           </section>
 
           <section className="act-section">
-            <h2 className="act-section__label">Key Features</h2>
+            <h2 className="act-section__label">{project.details.featuresHeading ?? 'Key Features'}</h2>
             <ul className="act-list">
               {project.details.features.map((feature, index) => (
                 <li key={index}><span className="act-list__icon" aria-hidden="true">→</span>{feature}</li>

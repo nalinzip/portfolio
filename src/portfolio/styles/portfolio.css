@@ -970,7 +970,8 @@
   width: fit-content;
 }
 
-.experience-title {
+.experience-title,
+.activities-title {
   font-size: clamp(36px, 7vw, 60px);
   font-weight: 600;
   line-height: 1.05;
@@ -1078,9 +1079,8 @@
   margin-bottom: 36px;
 }
 
-.activities-section .section-title {
-  font-weight: 400;
-  letter-spacing: 0;
+.activities-title {
+  overflow-wrap: anywhere;
 }
 
 .activities-filters {
@@ -1709,7 +1709,8 @@
     position: static;
   }
 
-  .experience-title {
+  .experience-title,
+  .activities-title {
     font-size: 34px;
   }
 

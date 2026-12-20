@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import TimelineCard from './TimelineCard';
 
 const ActivityFilter = ({ label, options, value, onChange }) => (
   <fieldset className="activities-filter-group">
@@ -17,12 +16,13 @@ const Extracurriculars = ({ extracurriculars }) => {
   const listRef = useRef(null);
   const [category, setCategory] = useState('');
   const [year, setYear] = useState('');
-  const categories = [...new Set(extracurriculars.map(activity => activity.category))].sort();
+  const listedActivities = extracurriculars.filter(activity => !activity.experienceOnly);
+  const categories = [...new Set(listedActivities.map(activity => activity.category))].sort();
   const currentYear = new Date().getFullYear();
-  const years = [...new Set(extracurriculars.flatMap(({ startYear, endYear }) =>
+  const years = [...new Set(listedActivities.flatMap(({ startYear, endYear }) =>
     Array.from({ length: (endYear ?? currentYear) - startYear + 1 }, (_, index) => startYear + index)
   ))].sort((a, b) => b - a);
-  const matching = extracurriculars.filter(activity =>
+  const matching = listedActivities.filter(activity =>
     (!category || activity.category === category) &&
     (!year || (activity.startYear <= Number(year) && (activity.endYear ?? currentYear) >= Number(year)))
   );
@@ -51,7 +51,7 @@ const Extracurriculars = ({ extracurriculars }) => {
   return (
     <section id="activities" className="section activities-section">
       <div className="section-header">
-        <h2 className="section-title">Extracurricular Activities</h2>
+        <h2 className="activities-title">Extracurricular Activities</h2>
       </div>
 
       <div className="activities-filters">
@@ -73,31 +73,15 @@ const Extracurriculars = ({ extracurriculars }) => {
             <h3 className="activities-timeline-label">{label}</h3>
             <div className="activities-list">
               {activities.map((activity) => (
-          <Link 
-            key={activity.id} 
-            to={`/activity/${activity.id}`}
-            className="activity-card"
-          >
-            <div className="activity-header">
-              <span className="activity-period">{activity.period}</span>
-              <h4 className="activity-title">{activity.title}</h4>
-              <span className="activity-role">{activity.role}</span>
-            </div>
-            
-            <p className="activity-desc">{activity.description}</p>
-            
-            <ul className="activity-highlights">
-              {activity.highlights.map((highlight, index) => (
-                <li key={index}>{highlight}</li>
-              ))}
-            </ul>
-
-            <div className="activity-card-footer">
-              <span className="view-more">
-                View details <ArrowUpRight size={15} aria-hidden="true" />
-              </span>
-            </div>
-          </Link>
+                <TimelineCard
+                  key={activity.id}
+                  to={`/activity/${activity.id}`}
+                  title={activity.title}
+                  period={activity.period}
+                  role={activity.role}
+                  description={activity.description}
+                  tags={activity.highlights}
+                />
               ))}
             </div>
           </section>

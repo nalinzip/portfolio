@@ -511,6 +511,7 @@ export const awards = [
 export const extracurriculars = [
   {
     id: "tsak",
+    experienceOnly: true,
     category: "Student Associations",
     startYear: 2024,
     endYear: 2026,
@@ -541,6 +542,7 @@ export const extracurriculars = [
   },
   {
     id: "etsa",
+    experienceOnly: true,
     category: "Student Associations",
     startYear: 2024,
     endYear: 2026,
@@ -686,6 +688,7 @@ export const extracurriculars = [
   },
   {
     id: "ecc",
+    experienceOnly: true,
     category: "Tech & ML",
     startYear: 2025,
     endYear: 2026,

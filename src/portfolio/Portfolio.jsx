@@ -28,12 +28,6 @@ const Home = () => {
       <Languages languageTests={languageTests} />
       <Awards awards={awards} />
       <Skills skills={skills} />
-      <Contact
-        email={personalInfo.email}
-        github={personalInfo.github}
-        linkedin={personalInfo.linkedin}
-      />
-      <Footer />
     </>
   );
 };
@@ -57,6 +51,12 @@ const PortfolioContent = () => {
         <Route path="/project/:id" element={<ProjectDetail />} />
         <Route path="/activity/:id" element={<ActivityDetail />} />
       </Routes>
+      <Contact
+        email={personalInfo.email}
+        github={personalInfo.github}
+        linkedin={personalInfo.linkedin}
+      />
+      <Footer />
     </div>
   );
 };

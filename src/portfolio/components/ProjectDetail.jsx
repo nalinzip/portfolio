@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../data/content';
 
 const ProjectDetail = () => {
@@ -9,9 +10,9 @@ const ProjectDetail = () => {
 
   if (!project) {
     return (
-      <div className="project-detail-container">
-        <div className="project-detail-content">
-          <Link to="/" className="back-btn">← Back to home</Link>
+      <div className="act-detail">
+        <div className="act-detail__inner">
+          <Link to="/" className="act-back">← Back to home</Link>
           <h1>Project not found</h1>
         </div>
       </div>
@@ -19,37 +20,36 @@ const ProjectDetail = () => {
   }
 
   return (
-    <div className="project-detail-container">
-      <div className="project-detail-content">
-        <Link to="/#projects" className="back-btn">← Back to projects</Link>
+    <div className="act-detail">
+      <div className="act-detail__inner">
+        <Link to="/#projects" className="act-back">← Back to projects</Link>
         
-        <header className="project-detail-header">
-          <div className="project-detail-meta">
-            <span className="project-detail-year">{project.year}</span>
-            {project.role && <span className="project-detail-role">{project.role}</span>}
+        <header className="act-header">
+          <div className="act-header__meta">
+            {project.role && <span className="act-header__role">{project.role}</span>}
+            <span className="act-header__period">{project.year}</span>
           </div>
-          <h1 className="project-detail-title">{project.title}</h1>
-          <p className="project-detail-desc">{project.description}</p>
+          <h1 className="act-header__title">{project.title}</h1>
+          <p className="act-header__desc">{project.description}</p>
           
-          <div className="project-detail-tech">
+          <div className="act-header__tags">
             {project.tech.map(tech => (
-              <span key={tech} className="tech-pill">{tech}</span>
+              <span key={tech} className="act-tag">{tech}</span>
             ))}
           </div>
         </header>
 
         {/* Link Buttons */}
         {project.links && project.links.length > 0 && (
-          <div className="project-links">
+          <div className="act-links">
             {project.links.map((link, index) => (
               <a 
                 key={index}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="project-link-btn"
               >
-                {link.name}
+                {link.name} <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -57,13 +57,13 @@ const ProjectDetail = () => {
 
         {/* Image Gallery */}
         {project.images && project.images.length > 0 && (
-          <div className="project-gallery">
-            <h2 className="project-gallery-label">Gallery</h2>
-            <div className="project-gallery-grid">
+          <div className="act-gallery">
+            <h2 className="act-gallery__label">Gallery</h2>
+            <div className="act-gallery__grid">
               {project.images.map((image, index) => (
                 <div 
                   key={index} 
-                  className="project-gallery-item"
+                  className="act-gallery__item"
                   onClick={() => setSelectedImage(image)}
                 >
                   <img 
@@ -80,33 +80,33 @@ const ProjectDetail = () => {
           </div>
         )}
 
-        <div className="project-sections">
-          <section className="project-section">
-            <h2>Overview</h2>
-            <p>{project.details.overview}</p>
+        <div>
+          <section className="act-section">
+            <h2 className="act-section__label">Overview</h2>
+            <p className="act-section__text">{project.details.overview}</p>
           </section>
 
-          <section className="project-section">
-            <h2>Key Features</h2>
-            <ul className="feature-list">
+          <section className="act-section">
+            <h2 className="act-section__label">Key Features</h2>
+            <ul className="act-list">
               {project.details.features.map((feature, index) => (
-                <li key={index}>{feature}</li>
+                <li key={index}><span className="act-list__icon" aria-hidden="true">→</span>{feature}</li>
               ))}
             </ul>
           </section>
 
           {(project.details.challenges || project.details.learnings) && (
-            <div className="project-section-grid">
+            <div className="act-grid">
               {project.details.challenges && (
-                <section className="project-section">
-                  <h2>Challenges</h2>
-                  <p>{project.details.challenges}</p>
+                <section className="act-section">
+                  <h2 className="act-section__label">Challenges</h2>
+                  <p className="act-section__text">{project.details.challenges}</p>
                 </section>
               )}
               {project.details.learnings && (
-                <section className="project-section">
-                  <h2>What I Learned</h2>
-                  <p>{project.details.learnings}</p>
+                <section className="act-section">
+                  <h2 className="act-section__label">What I Learned</h2>
+                  <p className="act-section__text">{project.details.learnings}</p>
                 </section>
               )}
             </div>
@@ -116,9 +116,10 @@ const ProjectDetail = () => {
 
       {/* Lightbox */}
       {selectedImage && (
-        <div className="lightbox" onClick={() => setSelectedImage(null)}>
+        <div className="act-lightbox" onClick={() => setSelectedImage(null)}>
           <button 
-            className="lightbox-close"
+            className="act-lightbox__close"
+            aria-label="Close gallery image"
             onClick={() => setSelectedImage(null)}
           >
             ✕
@@ -126,7 +127,7 @@ const ProjectDetail = () => {
           <img 
             src={selectedImage.url} 
             alt={selectedImage.caption || 'Project image'}
-            className="lightbox-img"
+            className="act-lightbox__img"
             onClick={(e) => e.stopPropagation()}
           />
           {selectedImage.caption && (

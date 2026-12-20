@@ -650,7 +650,7 @@
   padding: 16px;
   background: linear-gradient(transparent, rgba(0,0,0,0.6));
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   opacity: 0;
   transform: translateY(10px);
   transition: all 0.3s ease;
@@ -755,7 +755,7 @@
 
 .lightbox-caption {
   color: #fff;
-  font-size: 16px;
+  font-size: 14px;
   margin-top: 16px;
   text-align: center;
 }
@@ -1204,7 +1204,8 @@
 
 .activity-role {
   font-size: 14px;
-  color: #555;
+  font-weight: 600;
+  color: #222;
 }
 
 .activity-period {
@@ -1321,7 +1322,13 @@
   flex-wrap: wrap;
 }
 
-.act-header__role,
+.act-header__role {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #222;
+}
+
 .act-header__period {
   font-size: 14px;
   color: #555;
@@ -1333,10 +1340,11 @@
 }
 
 .act-header__title {
-  font-size: 38px;
-  font-weight: 400;
+  font-size: 36px;
+  font-weight: 700;
   letter-spacing: 0;
   line-height: 1.15;
+  overflow-wrap: anywhere;
   margin-bottom: 20px;
 }
 
@@ -1355,7 +1363,7 @@
 }
 
 .act-tag {
-  font-size: 13px;
+  font-size: 14px;
   color: #555;
 }
 
@@ -1376,6 +1384,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
+  font-size: 16px;
   color: #333;
   text-underline-offset: 4px;
   overflow-wrap: anywhere;
@@ -1390,11 +1399,9 @@
 }
 
 .act-gallery__label {
-  font-family: var(--portfolio-sans);
-  font-size: 18px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #888;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
   margin-bottom: 20px;
 }
 
@@ -1431,8 +1438,8 @@
 }
 
 .act-section__label {
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 600;
   color: #222;
   margin-bottom: 16px;
 }
@@ -1452,6 +1459,10 @@
 
 .act-grid .act-section {
   border: 0;
+}
+
+.act-grid > :only-child {
+  grid-column: 1 / -1;
 }
 
 .act-list {
@@ -1488,6 +1499,7 @@
   background: rgba(0,0,0,0.9);
   z-index: 2000;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 48px;

@@ -12,11 +12,11 @@ const Home = () => {
       
       <Projects projects={projects} />
       
-      <Skills skills={skills} />
-      
       <Languages languageTests={languageTests} />
 
       <Awards awards={awards} />
+
+      <Skills skills={skills} />
 
       <Extracurriculars extracurriculars={extracurriculars} />
       

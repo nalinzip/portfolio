@@ -25,9 +25,9 @@ const Home = () => {
         title={personalInfo.title}
         bio={personalInfo.bio}
       />
-      <Skills skills={skills} />
       <Languages languageTests={languageTests} />
       <Awards awards={awards} />
+      <Skills skills={skills} />
       <Contact
         email={personalInfo.email}
         github={personalInfo.github}

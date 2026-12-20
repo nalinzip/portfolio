@@ -761,39 +761,35 @@
 }
 
 /* Skills */
-.skills-section {
-  padding: 80px 48px;
-  background: #f9f9f9;
+.skills-list {
+  border-top: 1px solid #e2e2e2;
 }
 
-.skills-grid {
-  max-width: 900px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px;
+.skill-row {
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e2e2;
 }
 
-.skill-category {
-  padding: 24px;
-  background: #fff;
-  border-radius: 20px;
-}
-
-.skill-category h4 {
-  font-family: var(--portfolio-sans);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #888;
-  margin-bottom: 12px;
-  font-weight: 400;
-}
-
-.skill-category p {
+.skill-row dt {
   font-size: 16px;
-  line-height: 1.8;
-  color: #444;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.skill-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 4px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+}
+
+.skill-row li:not(:last-child)::after {
+  content: '\00b7' / '';
+  margin-inline-start: 12px;
+  color: #666;
 }
 
 /* Language Tests */
@@ -850,6 +846,7 @@
 }
 
 .awards-inner,
+.skills-section,
 .languages-section {
   max-width: 1100px;
   margin: 0 auto;
@@ -864,7 +861,8 @@
   top: 120px;
 }
 
-.languages-section {
+.languages-section,
+.skills-section {
   max-width: 1196px;
 }
 
@@ -883,6 +881,7 @@
 }
 
 .awards-title,
+.skills-title,
 .languages-title {
   font-size: clamp(36px, 7vw, 60px);
   font-weight: 600;
@@ -1664,14 +1663,6 @@
     font-size: 20px;
   }
   
-  .skills-section {
-    padding: 60px 24px;
-  }
-  
-  .skills-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
   
 
   .awards-section {
@@ -1679,6 +1670,7 @@
   }
 
   .awards-inner,
+  .skills-section,
   .languages-section {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -1689,6 +1681,7 @@
   }
 
   .awards-title,
+  .skills-title,
   .languages-title {
     font-size: 34px;
   }

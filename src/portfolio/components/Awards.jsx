@@ -29,7 +29,6 @@ const Awards = ({ awards }) => {
                         <h4 className="award-title">{award.title}</h4>
                         <p className="award-org">{award.organization}</p>
                       </div>
-                      <span className="award-date">{award.date}</span>
                     </>
                   );
 

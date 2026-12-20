@@ -2,7 +2,7 @@ const Languages = ({ languageTests }) => {
   return (
     <section id="languages" className="section languages-section">
       <div className="section-header">
-        <h2 className="section-title">Languages</h2>
+        <h2 className="languages-title">Languages</h2>
       </div>
 
       <dl className="lang-list">

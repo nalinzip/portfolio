@@ -797,21 +797,11 @@
 }
 
 /* Language Tests */
-.languages-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  gap: 36px;
-  align-items: start;
-}
-
 .languages-section .section-header {
   margin-bottom: 0;
 }
 
-.languages-section .section-title {
-  font-size: 32px;
-  font-weight: 400;
-  letter-spacing: 0;
+.languages-title {
   overflow-wrap: anywhere;
 }
 
@@ -830,8 +820,9 @@
 }
 
 .lang-name {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
+  line-height: 1.35;
 }
 
 .lang-level {
@@ -852,24 +843,14 @@
   color: #333;
 }
 
-@media (max-width: 680px) {
-  .languages-section {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
-
-  .languages-section .section-title {
-    font-size: 28px;
-  }
-}
-
 /* Awards */
 .awards-section {
   padding: 120px 48px;
   background: #ffffff;
 }
 
-.awards-inner {
+.awards-inner,
+.languages-section {
   max-width: 1100px;
   margin: 0 auto;
   display: grid;
@@ -881,6 +862,10 @@
 .awards-heading {
   position: sticky;
   top: 120px;
+}
+
+.languages-section {
+  max-width: 1196px;
 }
 
 .awards-kicker {
@@ -897,7 +882,8 @@
   width: fit-content;
 }
 
-.awards-title {
+.awards-title,
+.languages-title {
   font-size: clamp(36px, 7vw, 60px);
   font-weight: 600;
   line-height: 1.05;
@@ -1692,7 +1678,8 @@
     padding: 80px 24px;
   }
 
-  .awards-inner {
+  .awards-inner,
+  .languages-section {
     grid-template-columns: 1fr;
     gap: 40px;
   }
@@ -1701,7 +1688,8 @@
     position: static;
   }
 
-  .awards-title {
+  .awards-title,
+  .languages-title {
     font-size: 34px;
   }
 
@@ -1812,7 +1800,8 @@
     font-size: 32px;
   }
 
-  .award-title {
+  .award-title,
+  .lang-name {
     font-size: 18px;
   }
   

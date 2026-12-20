@@ -1,25 +1,21 @@
 const Languages = ({ languageTests }) => {
   return (
-    <section id="languages" className="section">
+    <section id="languages" className="section languages-section">
       <div className="section-header">
-        <span className="section-number">01</span>
-        <h2 className="section-title">Language Proficiency</h2>
+        <h2 className="section-title">Languages</h2>
       </div>
 
-      <div className="lang-list">
+      <dl className="lang-list">
         {languageTests.map((test) => (
-          <div key={test.name} className="lang-card">
-            <div>
-              <h3 className="lang-name">{test.name}</h3>
-              <p className="lang-details">{test.details}</p>
-            </div>
-            <div>
-              <span className="lang-score">{test.score}</span>
-              {test.date && <p className="lang-date">{test.date}</p>}
-            </div>
+          <div key={test.name} className="lang-row">
+            <dt className="lang-name">{test.name}</dt>
+            <dd className="lang-level">
+              <span>{test.level}</span>
+              {test.credential && <span className="lang-credential">{test.credential}</span>}
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 };

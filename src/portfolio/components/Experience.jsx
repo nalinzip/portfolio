@@ -12,6 +12,11 @@ const CATEGORY_LABELS = {
   'computer-science': 'computer science-related'
 };
 
+const timelineLabel = (period) => {
+  if (period.endsWith('Present')) return 'Ongoing';
+  return period.match(/\d{4}$/)?.[0] ?? 'Other';
+};
+
 const Experience = ({ experiences }) => {
   const [activeFilter, setActiveFilter] = useState('all');
 
@@ -23,6 +28,15 @@ const Experience = ({ experiences }) => {
 
     return [...visibleExperiences].sort((a, b) => a.sortOrder - b.sortOrder);
   }, [activeFilter, experiences]);
+
+  const grouped = new Map();
+  for (const entry of filteredExperiences) {
+    const label = timelineLabel(entry.period);
+    if (!grouped.has(label)) grouped.set(label, []);
+    grouped.get(label).push(entry);
+  }
+  const groupRank = (label) => label === 'Ongoing' ? Infinity : Number(label) || 0;
+  const groups = [...grouped].sort(([a], [b]) => groupRank(b) - groupRank(a));
 
   return (
     <section id="experience" className="experience-section">
@@ -45,34 +59,41 @@ const Experience = ({ experiences }) => {
           </div>
         </div>
 
-        <div className="experience-list">
-          {filteredExperiences.map((experience) => {
-            const content = (
-              <>
-                <div>
-                  <span className="experience-category">{CATEGORY_LABELS[experience.category]}</span>
-                  <h3 className="experience-item-title">{experience.title}</h3>
-                  <p className="experience-org">{experience.organization}</p>
-                  <p className="experience-summary">{experience.summary}</p>
-                </div>
-                <span className="experience-period">{experience.period}</span>
-              </>
-            );
+        <div>
+          {groups.map(([label, entries]) => (
+            <section className="activities-timeline-group" key={label}>
+              <h3 className="activities-timeline-label">{label}</h3>
+              <div className="experience-list timeline-entries">
+                {entries.map((experience) => {
+                  const content = (
+                    <>
+                      <div>
+                        <span className="experience-category">{CATEGORY_LABELS[experience.category]}</span>
+                        <h4 className="experience-item-title">{experience.title}</h4>
+                        <p className="experience-org">{experience.organization}</p>
+                        <p className="experience-summary">{experience.summary}</p>
+                      </div>
+                      <span className="experience-period">{experience.period}</span>
+                    </>
+                  );
 
-            return experience.to ? (
-              <Link
-                className="experience-row experience-link"
-                to={experience.to}
-                key={`${experience.title}-${experience.period}`}
-              >
-                {content}
-              </Link>
-            ) : (
-              <article className="experience-row" key={`${experience.title}-${experience.period}`}>
-                {content}
-              </article>
-            );
-          })}
+                  return experience.to ? (
+                    <Link
+                      className="experience-row experience-link"
+                      to={experience.to}
+                      key={`${experience.title}-${experience.period}`}
+                    >
+                      {content}
+                    </Link>
+                  ) : (
+                    <article className="experience-row" key={`${experience.title}-${experience.period}`}>
+                      {content}
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
         </div>
       </div>
     </section>

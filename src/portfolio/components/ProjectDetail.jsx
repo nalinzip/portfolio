@@ -95,17 +95,22 @@ const ProjectDetail = () => {
             </ul>
           </section>
 
-          <div className="project-section-grid">
-            <section className="project-section">
-              <h2>Challenges</h2>
-              <p>{project.details.challenges}</p>
-            </section>
-
-            <section className="project-section">
-              <h2>What I Learned</h2>
-              <p>{project.details.learnings}</p>
-            </section>
-          </div>
+          {(project.details.challenges || project.details.learnings) && (
+            <div className="project-section-grid">
+              {project.details.challenges && (
+                <section className="project-section">
+                  <h2>Challenges</h2>
+                  <p>{project.details.challenges}</p>
+                </section>
+              )}
+              {project.details.learnings && (
+                <section className="project-section">
+                  <h2>What I Learned</h2>
+                  <p>{project.details.learnings}</p>
+                </section>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

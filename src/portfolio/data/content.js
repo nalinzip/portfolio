@@ -1,10 +1,10 @@
 export const personalInfo = {
   name: "Nunnalin Heimvichit",
-  title: "",
+  title: "Software Development & AI/ML",
   email: "nunnalin.h@gmail.com",
   github: "github.com/nalinzip",
   linkedin: "linkedin.com/in/nunnalin-heimvichit",
-  bio: "I'm Nunnalin, also known as Nalin or 나린, a Computer Science and Engineering student at Ewha Womans University and an EGPP Scholar. I'm especially interested in artificial intelligence, machine learning, natural language processing, and human-centered software systems. I enjoy exploring how AI can make technology more useful, accessible, and meaningful across languages, cultures, and real-world communities."
+  bio: "I'm Nunnalin, also known as Nalin or 나린. I'm an EGPP full-scholarship recipient at Ewha Womans University, where I completed my Computer Science and Engineering coursework in December 2026 and expect to graduate in February 2027. I'm interested in applied AI, machine learning, natural language processing, and full-stack development, especially in building useful, accessible software across languages and cultures."
 };
 
 export const education = {
@@ -12,7 +12,7 @@ export const education = {
   location: "Republic of Korea",
   degree: "Bachelor of Engineering",
   major: "Computer Science and Engineering",
-  period: "2023 - 2026",
+  period: "2023 - February 2027 (expected)",
   courseworks: [
     "Computer Architecture",
     "Programming",
@@ -33,11 +33,11 @@ export const education = {
 export const projects = [
   {
     id: "capstone-project",
-    title: "Talkativ: AI-Powered Korean Conversation Coaching System",
+    title: "Talkativ: AI-Powered Korean Conversation Coaching Platform",
     description: "Context-aware avatar-based conversational simulation and coaching system that helps multinational users improve Korean communication skills.",
-    tech: ["HyperCLOVA X", "KoNLPy", "Sentence Transformers", "scikit-learn", "RESTful APIs", "NLP", "UX/UI Design"],
-    year: "Spring 2026",
-    role: "AI Engineer, Frontend Developer & UX/UI Designer",
+    tech: ["React", "FastAPI", "MySQL", "CLOVA STT/TTS", "HyperCLOVA X", "KoNLPy", "FAISS", "XGBoost"],
+    year: "Fall 2025 - Spring 2026",
+    role: "AI Engineer, Full-Stack Developer & UX/UI Designer",
     links: [
       { name: "GitHub Repo", url: "https://github.com/HajarFazillah/SEAquence" },
     ],
@@ -48,8 +48,10 @@ export const projects = [
         "Built NLP pipelines for politeness analysis, grammar correction, native expression recommendation, and mistake pattern analysis",
         "Used HyperCLOVA X, KoNLPy, sentence-transformers, and scikit-learn for Korean language feedback",
         "Integrated RESTful APIs between the frontend and AI backend",
-        "Provided real-time feedback and personalized recommendations for multinational users",
-        "Awarded Outstanding Capstone Project recognition"
+        "Built avatar-based conversation practice with CLOVA speech recognition and synthesis",
+        "Built dialogue retrieval with AI-Hub data, sentence-transformers, FAISS, and KMeans, with logistic regression and XGBoost re-ranking",
+        "Stored conversation summaries without retaining original audio",
+        "Received an Honorable Mention as one of eight award-winning teams out of more than 40"
       ],
       challenges: "Designing feedback that is linguistically useful, context-aware, and fast enough for a simulated conversation flow.",
       learnings: "Gained hands-on experience building LLM-backed Korean NLP features, connecting AI services through REST APIs, and designing coaching UX for multilingual users."
@@ -253,8 +255,8 @@ export const projects = [
     id: "tsak-website",
     title: "Thai Student Association in Korea (TSAK) Website",
     description: "Official Thai Student Association website funded by the Royal Thai Embassy in Seoul, serving as a production hub for Thai students across Korea.",
-    tech: ["Full-stack Development", "Project Management", "REST API Documentation", "UX/UI Design"],
-    year: "2026",
+    tech: ["Next.js", "Django REST Framework", "REST API Documentation", "UX/UI Design"],
+    year: "Fall 2025 - Spring 2026",
     role: "Project Manager & Full-stack Developer",
     images: [],
     links: [
@@ -265,7 +267,7 @@ export const projects = [
       features: [
         "Managed end-to-end project planning and stakeholder coordination",
         "Translated requirements into technical specifications and REST API documentation",
-        "Developed full-stack features for event management and student resources",
+        "Implemented English and Thai language support, event information, and student resources",
         "Built sections for alumni experiences and sponsor information",
         "Successfully deployed and maintained the production website in Q1 2026"
       ],
@@ -279,7 +281,7 @@ export const projects = [
     description: "Personalized policy curation and local settlement platform for Okcheon return-to-farm and rural migration residents, built through Kakao Tech for Impact.",
     tech: ["Claude API", "Kakao Login", "Kakao Map", "Supabase", "Railway", "Netlify", "Policy Matching", "Full-stack Development", "Social Impact"],
     year: "2026",
-    role: "Project Manager & Full-stack Developer",
+    role: "Full-Stack Developer & Service Planner",
     images: [],
     links: [
       { name: "Kakao Project Detail Page", url: "https://kakao-impact-foundation.github.io/campus_2026_spring/projects/7/" }
@@ -297,6 +299,70 @@ export const projects = [
       ],
       challenges: "The most challenging part was changing the core MVP after field interviews showed that our initial subsidy-use map was less useful because of policy changes. We refocused the product around resident word-of-mouth information and senior-friendly settlement support, then simplified frontend data flows and UI structure to keep the experience clear for 50s-60s users.",
       learnings: "Learned that solving a social-impact problem starts with field research, not just desk research. The project strengthened my ability to translate real user pain points into practical AI-assisted policy matching, senior-friendly UI, full-stack deployment, and stakeholder-driven product decisions."
+    }
+  },
+  {
+    id: "website-fingerprinting",
+    title: "ML-Based Website Fingerprinting",
+    description: "Evaluated how well traffic classifiers generalize to unseen URLs in a machine learning coursework project.",
+    tech: ["Python", "LightGBM"],
+    year: "2026",
+    role: "ML Model Development & Performance Optimization",
+    details: {
+      overview: "Evaluated how well traffic classifiers generalize to unseen URLs in a machine learning coursework project.",
+      features: [
+        "Analyzed 29,000 network traffic traces and investigated data collection artifacts.",
+        "Evaluated a LightGBM ensemble using URL-group cross-validation and independent test sets.",
+        "Improved unseen-URL classification accuracy from 59.05% to 68.63%."
+      ]
+    }
+  },
+  {
+    id: "network-intrusion-detection",
+    title: "ML-Based Network Intrusion Detection",
+    description: "Built and evaluated a defensive network intrusion detection classifier for a network security course.",
+    tech: ["Python", "XGBoost"],
+    year: "2026",
+    role: "Data Preprocessing & ML Development",
+    details: {
+      overview: "Built and evaluated a defensive network intrusion detection classifier for a network security course.",
+      features: [
+        "Processed packet traffic into more than 2.2 million network flows.",
+        "Engineered statistical flow features and built a balanced training dataset.",
+        "Analyzed feature importance and identified dataset-source bias that could distort classification."
+      ]
+    }
+  },
+  {
+    id: "tiny-imagenet",
+    title: "Tiny-ImageNet-200 Image Classification",
+    description: "Trained a compact image classifier for Tiny-ImageNet-200 in an artificial intelligence course.",
+    tech: ["PyTorch", "Knowledge Distillation"],
+    year: "2026",
+    role: "Deep Learning Model Development & Training",
+    details: {
+      overview: "Trained a compact image classifier for Tiny-ImageNet-200 in an artificial intelligence course.",
+      features: [
+        "Built a ConvNeXtV2-style model with fewer than five million parameters.",
+        "Used knowledge distillation and checkpoint weight averaging.",
+        "Ranked in the top 10% of the class for classification accuracy while meeting the model size limit."
+      ]
+    }
+  },
+  {
+    id: "seasonal-living-guide",
+    title: "Seasonal Living Guide",
+    description: "Led a five-member team building a database-driven app for historical temperature analysis and seasonal reference information.",
+    tech: ["PHP", "MariaDB", "SQL"],
+    year: "2026",
+    role: "Project Lead & Database Developer",
+    details: {
+      overview: "Led a five-member team building a database-driven app for historical temperature analysis and seasonal reference information.",
+      features: [
+        "Designed a six-table relational database with 5,480 daily NASA POWER temperature records from five Korean locations.",
+        "Coordinated analytical SQL features including OLAP roll-up and drill-down, ranking, and moving averages.",
+        "Designed relational constraints and supported prepared statements and transaction-based CRUD."
+      ]
     }
   },
   {
@@ -337,54 +403,64 @@ export const workExperience = [
 ];
 
 export const languageTests = [
-  { name: "Thai", score: "Native", date: "", details: "Native speaker" },
-  { name: "English", score: "Fluent", date: "", details: "Professional proficiency" },
-  { name: "Korean", score: "TOPIK 6", date: "", details: "Highest level" },
-  { name: "Spanish", score: "Beginner", date: "", details: "Basic communication" },
-  { name: "Portuguese", score: "A1", date: "", details: "Certificate of Completion" }
+  { name: "Thai", level: "Native" },
+  { name: "English", level: "Professional" },
+  { name: "Korean", level: "Professional", credential: "TOPIK Level 6" },
+  { name: "Spanish", level: "Beginner" },
+  { name: "Portuguese", level: "Beginner", credential: "A1" }
 ];
 
 export const skills = {
-  languages: ["JavaScript", "Python", "HTML", "CSS"],
-  frameworks: ["React.js", "Node.js", "Flask", "Django"],
-  tools: ["VS Code", "GitHub", "Linux", "Jupyter Notebook"],
-  design: ["Figma", "Pixso", "Visual Paradigm"]
+  languages: ["Python", "JavaScript", "Java", "SQL", "PHP", "C", "R"],
+  frameworks: ["React", "Next.js", "React Native", "Django", "FastAPI", "Flask", "Node.js"],
+  databases: ["MySQL", "MariaDB", "SQLite", "Firebase"],
+  ai: ["PyTorch", "scikit-learn", "XGBoost", "LightGBM", "Power BI", "Excel"],
+  tools: ["AWS", "Naver Cloud Platform", "Docker", "Git/GitHub", "Linux", "Jira"],
+  design: ["Figma", "Visual Paradigm"]
 };
 
 export const experiences = [
   {
-    title: "Thai-Korean Interpreter and Game Localization Freelancer",
-    organization: "Freelance",
-    period: "Spring 2025 - Present",
+    title: "Freelance Game Localization & QA Tester",
+    organization: "Bobgate",
+    period: "Summer 2026 - Present",
     category: "language-related",
     sortOrder: 1,
-    summary: "Localized and QA-tested multilingual game and narrative content in Thai, Korean, and English.",
-    to: "/project/puni-the-florist"
+    summary: "Localize Korean MMORPG dialogue, UI, and narrative into Thai, conduct linguistic QA and in-game testing, and report localization and gameplay issues in Jira."
   },
   {
-    title: "Head of IT Department",
+    title: "Thai-Korean Interpreter",
+    organization: "Freelance",
+    period: "2024 - Present",
+    category: "language-related",
+    sortOrder: 3,
+    summary: "Provided on-site Thai-Korean interpretation at the Thai Festival in Seoul for three consecutive years (2024-2026).",
+    to: "/activity/thai-festival"
+  },
+  {
+    title: "Founding Member & Head of IT Department",
     organization: "Thai Student Association in the Republic of Korea (TSAK)",
     period: "Fall 2024 - Spring 2026",
     category: "computer-science",
-    sortOrder: 4,
-    summary: "Led digital platform planning, web development, stakeholder coordination, and technical documentation for the Thai student community in Korea.",
+    sortOrder: 5,
+    summary: "Led IT operations and the embassy-funded official website across TSAK's first two generations. Helped organize events, secure sponsorships, and represent Thai students in discussions with the Royal Thai Embassy.",
     to: "/activity/tsak"
   },
   {
     title: "Machine Learning Division Member",
     organization: "Ewha Computer Club (ECC)",
-    period: "Spring 2025 - Present",
+    period: "Spring 2025 - Spring 2026",
     category: "computer-science",
-    sortOrder: 2,
+    sortOrder: 7,
     summary: "Studied machine learning concepts through club activities and contributed to collaborative technical projects.",
     to: "/activity/ecc"
   },
   {
     title: "Kakao Tech for Impact Campus Participant",
     organization: "Kakao Impact",
-    period: "2025 - 2026",
+    period: "2026",
     category: "computer-science",
-    sortOrder: 5,
+    sortOrder: 6,
     summary: "Built social-impact software with Kakao developer mentorship, applying AI-assisted policy matching and full-stack product development.",
     to: "/project/okcheon-ok"
   },
@@ -393,7 +469,7 @@ export const experiences = [
     organization: "Ewha Thai Student Association (ETSA)",
     period: "Spring 2024 - Fall 2026",
     category: "language-related",
-    sortOrder: 3,
+    sortOrder: 4,
     summary: "Supported Thai students at Ewha through community building, cross-cultural communication, and student activities.",
     to: "/activity/etsa"
   }
@@ -405,6 +481,12 @@ export const awards = [
     organization: "Department of Computer Science and Engineering, Ewha Womans University",
     date: "2026",
     to: "/project/capstone-project"
+  },
+  {
+    title: "Certificate of Completion, LOTTE CHECK iN SEOUL Global Supporters",
+    organization: "LOTTE Card",
+    date: "2026",
+    to: "/activity/lotte-card"
   },
   {
     title: "Grand Prize Team, JIN Ramen Student Supporter JIN&JINY 17th Generation",
@@ -429,9 +511,12 @@ export const awards = [
 export const extracurriculars = [
   {
     id: "tsak",
+    category: "Student Associations",
+    startYear: 2024,
+    endYear: 2026,
     title: "Thai Student Association in Korea (TSAK)",
-    role: "Head of IT Department",
-    period: "2024 - Present",
+    role: "Founding Member & Head of IT Department",
+    period: "Fall 2024 - Spring 2026",
     description: "Leading IT initiatives and digital presence for the Thai student community in Korea.",
     highlights: ["IT infrastructure", "Digital strategy", "Community engagement"],
     details: {
@@ -456,9 +541,12 @@ export const extracurriculars = [
   },
   {
     id: "etsa",
+    category: "Student Associations",
+    startYear: 2024,
+    endYear: 2026,
     title: "Ewha Thai Student Association (ETSA)",
     role: "Board Member",
-    period: "2024 - Present",
+    period: "Spring 2024 - Fall 2026",
     description: "Contributing to the Thai student community at Ewha Womans University.",
     highlights: ["Event organization", "Community building", "Cultural exchange"],
     details: {
@@ -482,31 +570,10 @@ export const extracurriculars = [
     images: []
   },
   {
-    id: "ecc",
-    title: "Ewha Computer Club (ECC)",
-    role: "ML Division Member",
-    period: "Spring - Summer 2025",
-    description: "Machine Learning Division and Summer Project participation.",
-    highlights: ["Machine Learning", "Summer project", "Technical skills"],
-    details: {
-      overview: "Member of the Machine Learning Division at Ewha Computer Club, engaging in hands-on ML projects and collaborative learning.",
-      responsibilities: [
-        "Participating in ML study sessions",
-        "Contributing to summer project",
-        "Collaborating with team members",
-        "Exploring cutting-edge ML technologies"
-      ],
-      achievements: [
-        "Completed summer ML project",
-        "Gained practical ML experience",
-        "Built network with CS peers"
-      ],
-      impact: "Developed practical machine learning skills and contributed to club's technical community."
-    },
-    images: []
-  },
-  {
     id: "early-altubitu",
+    category: "Tech & ML",
+    startYear: 2024,
+    endYear: 2024,
     title: "Early-Altubitu",
     role: "Member",
     period: "Fall 2024",
@@ -531,6 +598,9 @@ export const extracurriculars = [
   },
   {
     id: "jin-jiny",
+    category: "Brand Programs",
+    startYear: 2025,
+    endYear: 2025,
     title: "OTTOGI JIN Ramen Student Supporter",
     role: "JIN&JINY 17th - Grand Prize Team",
     period: "Summer 2025",
@@ -562,6 +632,9 @@ export const extracurriculars = [
   },
   {
     id: "aiesec",
+    category: "Competitions",
+    startYear: 2025,
+    endYear: 2025,
     title: "Social Case Competition 2025",
     role: "Semi-Finalist",
     period: "2025",
@@ -586,6 +659,9 @@ export const extracurriculars = [
   },
   {
     id: "lotte-card",
+    category: "Brand Programs",
+    startYear: 2026,
+    endYear: 2026,
     title: "LOTTE CARD CHECK iN SEOUL Global Supporter",
     role: "Global Supporter & Content Creator",
     period: "2026",
@@ -609,7 +685,37 @@ export const extracurriculars = [
     images: []
   },
   {
+    id: "ecc",
+    category: "Tech & ML",
+    startYear: 2025,
+    endYear: 2026,
+    title: "Ewha Computer Club (ECC)",
+    role: "ML Division Member",
+    period: "Spring 2025 - Spring 2026",
+    description: "Machine Learning Division and Summer Project participation.",
+    highlights: ["Machine Learning", "Summer project", "Technical skills"],
+    details: {
+      overview: "Member of the Machine Learning Division at Ewha Computer Club, engaging in hands-on ML projects and collaborative learning.",
+      responsibilities: [
+        "Participating in ML study sessions",
+        "Contributing to summer project",
+        "Collaborating with team members",
+        "Exploring cutting-edge ML technologies"
+      ],
+      achievements: [
+        "Completed summer ML project",
+        "Gained practical ML experience",
+        "Built network with CS peers"
+      ],
+      impact: "Developed practical machine learning skills and contributed to club's technical community."
+    },
+    images: []
+  },
+  {
     id: "thai-festival",
+    category: "Volunteering",
+    startYear: 2024,
+    endYear: 2024,
     title: "Thai Festival in Seoul 2024",
     role: "Volunteer",
     period: "2024",

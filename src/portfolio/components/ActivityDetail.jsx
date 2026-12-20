@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { extracurriculars } from '../data/content';
 
 const ActivityDetail = () => {
@@ -40,18 +41,16 @@ const ActivityDetail = () => {
           </div>
         </header>
 
-        {/* Link Buttons */}
         {activity.links && activity.links.length > 0 && (
-          <div className="project-links">
+          <div className="act-links">
             {activity.links.map((link, index) => (
               <a 
                 key={index}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="project-link-btn"
               >
-                {link.name}
+                {link.name} <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -110,7 +109,7 @@ const ActivityDetail = () => {
         </div>
 
         <div className="act-impact">
-          <span className="act-impact__label">Impact</span>
+          <h2 className="act-section__label">Impact</h2>
           <p className="act-impact__text">{activity.details.impact}</p>
         </div>
       </div>
